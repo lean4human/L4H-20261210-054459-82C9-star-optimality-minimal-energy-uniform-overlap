@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-054459-82C9-star-optimality-minimal-energy-uniform-overlap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\lambda_{\\min}=\\min_{1\\le k\\le N}\\varepsilon_k$. The minimal-energy uniform overlap of $G$ is\n$$\nw_{\\min}(G)=\\sum_{k:\\,\\varepsilon_k=\\lambda_{\\min}}(\\mathbf{1}^{\\mathsf T}u_k)^2\n=\\mathbf{1}^{\\mathsf T}P_{\\min}\\mathbf{1},\n$$\nwhere $P_{\\min}$ is the orthogonal projector onto the entire $\\lambda_{\\min}$-eigenspace. Let $S_N=K_{1,N-1}$ be the star on $N$ vertices.\n\nDoes every such $G$ satisfy\n$$\nw_{\\min}(G)\\le w_{\\min}(S_N)=\\frac{N}{2}-\\sqrt{N-1}\\,?\n$$",
+          "title": "Sarkis–Prośniak–Nigro–Tkatchenko conjecture on star optimality for minimal-energy uniform overlap",
+          "value": "The conjecture asks how much of the uniform vector a graph can concentrate in its lowest adjacency eigenspace. This is the eigenspace with the smallest mode energy in the charging model."
+        },
+        "zh": {
+          "statement": "记 $\\lambda_{\\min}=\\min_{1\\le k\\le N}\\varepsilon_k$。定义 $G$ 的最小能量均匀重叠为\n$$\nw_{\\min}(G)=\\sum_{k:\\,\\varepsilon_k=\\lambda_{\\min}}(\\mathbf{1}^{\\mathsf T}u_k)^2\n=\\mathbf{1}^{\\mathsf T}P_{\\min}\\mathbf{1},\n$$\n其中 $P_{\\min}$ 是到整个 $\\lambda_{\\min}$ 特征空间的正交投影。设 $S_N=K_{1,N-1}$ 为 $N$ 个顶点的星图。\n\n每个满足条件的 $G$ 是否都有\n$$\nw_{\\min}(G)\\le w_{\\min}(S_N)=\\frac{N}{2}-\\sqrt{N-1}\\,?\n$$",
+          "title": "Sarkis–Prośniak–Nigro–Tkatchenko 最小能量均匀重叠的星图最优性猜想",
+          "value": "这条猜想考察全一向量在图的最小邻接特征空间上的正交投影的平方范数能有多大。该特征空间在论文的充电模型中对应最低能量模式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Matthieu Sarkis",
+          "Oskar A. Prośniak",
+          "Samuel Nigro",
+          "Alexandre Tkatchenko"
+        ],
+        "locator": "arXiv:2603.10853v1, §III.C, Conjecture 1 (Star optimality for the uniform overlap), equation (24), p. 5.",
+        "path": "README.md",
+        "prior_credit": "The original authors evaluate the star in Observation 2, equation (23), and prove optimality within the complete bipartite family in Proposition 2 and Corollary 2, p. 6.",
+        "revision": "824013c856bb9f894a7d76e06a2e26c978c7a18a",
+        "sha256": "61ee1f18fbb280f6a3c6c6b5d7db76d2f591f126922bbd9bb2c0c15afae0f7d1"
+      },
+      "state": "preparing",
+      "target_digest": "f26c3898bfcf2174ab9fd9120b65d0783bb3455beaac311cb18b9524f019408e"
+    }
+  }
 }
