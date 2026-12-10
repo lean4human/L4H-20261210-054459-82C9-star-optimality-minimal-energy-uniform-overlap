@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n equal to zero or one, irreflexivity rules out every edge. A graph with disconnected components or isolated vertices is still admitted if it has an edge.",
+      "clause": "graph-domain",
+      "conclusion": "Any graph satisfying the edge premise is subject to the same numerical upper bound at its own vertex count. The implication is universally quantified.",
+      "definitions": "The source uses unweighted, undirected, loopless simple graphs. SimpleGraph encodes adjacency symmetry and irreflexivity, and its real adjacency matrix uses zero and one entries.",
+      "dependencies": "The graph interface and real adjacency matrix come from Mathlib. Decidable adjacency on a finite labelled vertex set supplies an instance for the definitions.",
+      "hypotheses": "The frozen reading of “non-empty” is at least one edge, as fixed in the TrureTuring archive. The Lean premise is G.edgeSet.Nonempty.",
+      "nonvacuity": "The graph on two vertices with its single edge satisfies the hypothesis. At every n at least two, the star also satisfies it.",
+      "quantifiers": "Conjecture 1 ranges over every graph with any finite number N of vertices. A labelling identifies any such graph with one on Fin n.",
+      "scope_and_credit": "The graph conventions follow §II.A and the graph quantified in §III.C, Conjecture 1, by Sarkis, Prośniak, Nigro and Tkatchenko.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated eigenvalues are permitted in the diagonalization. Each index of an orthonormal basis for a repeated eigenvalue contributes separately to its projector.",
+      "clause": "adjacency-spectral-data",
+      "conclusion": "The normalized real eigenvectors supply the projectors used to aggregate the squared inner products with the all-ones vector.",
+      "definitions": "The paper uses a Euclidean orthonormal eigenbasis. Lean makes the real adjacency matrix Hermitian by symmetry and uses its Hermitian eigenvector basis.",
+      "dependencies": "Mathlib supplies symmetry of the simple graph adjacency matrix, conversion to IsHermitian and the associated eigenvalues and orthonormal eigenvectors.",
+      "hypotheses": "Real symmetric adjacency follows for every graph of the specified kind. The all-ones vector has one entry for each vertex in Fin n.",
+      "nonvacuity": "Every non-empty finite simple graph has a real symmetric adjacency matrix, so the real spectral theorem supplies the stipulated basis throughout the target domain.",
+      "quantifiers": "The eigendata are for the adjacency matrix of each graph G. The indices range over all n eigenbasis vectors and the corresponding n real eigenvalues.",
+      "scope_and_credit": "The definitions follow §II.A and §III.A, especially equation (11). The uniform vector is defined with unit entries and the overlap weight is the square of its inner product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A multiple least eigenvalue selects every tied index. The edge premise supplies a nonempty index set wherever the least value is used in the asserted bound.",
+      "clause": "least-mode-energy",
+      "conclusion": "Positive scaling and addition of a common local field preserve the order and ties of eigenvalues. The least-energy modes are exactly the modes selected by lambda_min.",
+      "definitions": "The frozen lambda_min is the least real adjacency eigenvalue. The finite indexed infimum in batteryLeastAdjEigenvalue is a minimum on the nonempty index set.",
+      "dependencies": "The reduction uses the real Hermitian spectrum from Mathlib and the strictly increasing affine transformation in the paper, also written explicitly in Appendix A.",
+      "hypotheses": "The graph has M greater than zero and N at least two. Thus the coefficient N/M in the mode energies of equations (13) and (14) is positive.",
+      "nonvacuity": "Each admissible adjacency matrix has at least two real eigenvalues counted with multiplicity. Its least value is attained by one or more eigenvectors.",
+      "quantifiers": "The minimum ranges over all eigenvalue indices from 1 through N for each graph. Lean indexes the same finite list by Fin n.",
+      "scope_and_credit": "Sarkis and coauthors define w_min using global single-mode energy minimizers in §III.C. The spectral reduction for the overlap therefore applies for every common shift h.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-dimensional lowest eigenspace gives a single square. With multiplicity, the orthogonal projector makes the aggregate independent of the eigenbasis chosen.",
+      "clause": "full-eigenspace-overlap",
+      "conclusion": "Pairing the projector with the all-ones vector on both sides equals the sum of every matrix entry. Expanding the outer products gives the paper’s sum of squares.",
+      "definitions": "Each outer product u_k u_k^T projects onto a unit basis direction. Their sum over the selected indices is the orthogonal projector onto the full least eigenspace.",
+      "dependencies": "The correspondence uses the real spectral theorem, the entrywise outer product vecMulVec and the finite sums in batteryMinimalEnergyUniformOverlap.",
+      "hypotheses": "The adjacency matrix is real symmetric and the basis is orthonormal. The least-eigenvalue filter uses exact real equality and admits all ties.",
+      "nonvacuity": "The filter contains an index attaining the minimum. A value of zero is allowed when all basis directions of the least eigenspace are orthogonal to the all-ones vector.",
+      "quantifiers": "The source sum takes all eigenbasis indices with minimal energy. Lean filters by equality to the least eigenvalue and sums over every row and column of the projector.",
+      "scope_and_credit": "Equation (11) supplies each square and §III.C on p. 4 specifies the sum over the least-energy eigenspace. The projector identity expresses that same invariant sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to two the reference value is zero and the one-edge graph attains it. Equality is allowed throughout the conjecture and in the Lean comparison.",
+      "clause": "universal-star-bound",
+      "conclusion": "Equation (24), the frozen question and wishpool_target_prop all use a weak upper bound. Lean substitutes the known star value and keeps the direction w_min(G) ≤ the star value.",
+      "definitions": "The reference is the complete bipartite graph K_{1,N-1}. Observation 2 gives its least-energy overlap as the real expression N/2 minus the square root of N-1.",
+      "dependencies": "The left side is the least-eigenspace projector entry sum. The right side uses the paper’s exact star evaluation and Lean’s nonnegative real square root.",
+      "hypotheses": "At least one edge ensures n is at least two, so the reference star exists and n minus one is positive. The original statement places no connectivity or field restriction on the graphs for this overlap bound.",
+      "nonvacuity": "For every order at least two the reference star is among the quantified graphs and attains the right-hand side given in the source.",
+      "quantifiers": "The bound holds in the asserted proposition for each natural n and every graph on Fin n with an edge. The reference star has that same n.",
+      "scope_and_credit": "Conjecture 1 and the star formula are due to the paper’s four authors. Their complete-bipartite result is restricted to that family. The full negation is credited to the fixed TrureTuring declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ceed81eb0e8118a2ee49c9756859c67e05109d71ac75a08e1d89ce61f5222061",
+  "repository": "lean4human/L4H-20261210-054459-82C9-star-optimality-minimal-energy-uniform-overlap",
+  "reviewer_operation": "site-review-xiqKJOlkcJyVeRFF2lTBmcteGLHOmRQmWRcDN9kt608",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I matched the complete universal claim in §III.C, equation (24), to the frozen README and Lean. The matched clauses cover the graph domain and edge premise, adjacency eigendata, the least mode and all its ties, the projector expression for the overlap, and the weak star upper bound at the same order. Equations (11), (13)–(14) and (23) supply the source definitions and numerical benchmark. The original authors’ complete bipartite result concerns that subfamily. The formally stated conjecture retains its original direction and the fixed TrureTuring result addresses its negation.",
+  "source_digest": "61ee1f18fbb280f6a3c6c6b5d7db76d2f591f126922bbd9bb2c0c15afae0f7d1",
+  "target_id": "proposition"
+}

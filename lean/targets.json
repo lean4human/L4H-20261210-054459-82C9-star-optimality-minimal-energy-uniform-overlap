@@ -24,6 +24,30 @@
           "value": "这条猜想考察全一向量在图的最小邻接特征空间上的正交投影的平方范数能有多大。该特征空间在论文的充电模型中对应最低能量模式。"
         }
       },
+      "review": {
+        "boundary_cases": "The edge premise excludes orders zero and one and allows disconnected graphs with isolated vertices at higher orders. All repeated minimal eigenvalues are included. At order two the star value is zero.",
+        "correspondence": {
+          "conclusion": "The total overlap at the least adjacency eigenvalue is at most the same-order star value, evaluated in Observation 2 as n/2 minus the real square root of n-1.",
+          "correspondence": "Labelling identifies a finite vertex set with Fin n. The positive affine mode-energy map preserves the spectral minimum and its multiplicity. Pairing the projector with the all-ones vector on both sides gives its double entry sum.",
+          "definitions": "The real symmetric adjacency matrix gives an orthonormal eigenbasis. The least mode energy selects the least adjacency eigenspace, and the double entry sum of its projector equals the sum of the squared uniform overlaps over every tied mode.",
+          "hypotheses": "Quantify every finite simple undirected unweighted graph with at least one edge, on n labelled vertices in Lean. Decidable adjacency is the finite representation instance.",
+          "reviewer": "site-review-xiqKJOlkcJyVeRFF2lTBmcteGLHOmRQmWRcDN9kt608",
+          "scope": "The frozen proposition registers the full overlap conjecture as posed. Claim 1 concerns the early-time coefficient and maximal average charging power and has its own quantities and protocol parameters.",
+          "source_statement": "The proposition is Conjecture 1 in §III.C, equation (24), of arXiv:2603.10853v1, using the graph conventions in §II.A and the definition of w_min immediately before Observation 2."
+        },
+        "dependencies": "The target imports Mathlib for simple graphs, real Hermitian eigendata, finite sums and real square root. The mathematical correspondence uses the paper’s mode energies, the projector identity and the star calculation in Observation 2.",
+        "domains": "The vertex count is a natural number and the graph is on Fin n. The adjacency matrix, eigenvalues, eigenvectors, projector entries and overlap are real. The star bound uses real division, subtraction and square root.",
+        "evidence": {
+          "audit_sha256": "c3181d65850e34ff8b77600ebfcf8a99da3fb3d393b39f366d792cc565bfe763",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ceed81eb0e8118a2ee49c9756859c67e05109d71ac75a08e1d89ce61f5222061"
+        },
+        "nonvacuity": "The one-edge graph on two vertices is admissible, and a star exists at every order at least two. Each admissible graph has a nonempty set of minimum-energy basis indices.",
+        "preparer": "site-publication-824013c856bb9f894a7d76e06a2e26c978c7a18a",
+        "reviewer": "site-review-xiqKJOlkcJyVeRFF2lTBmcteGLHOmRQmWRcDN9kt608",
+        "source_sha256": "61ee1f18fbb280f6a3c6c6b5d7db76d2f591f126922bbd9bb2c0c15afae0f7d1",
+        "target_digest": "f26c3898bfcf2174ab9fd9120b65d0783bb3455beaac311cb18b9524f019408e"
+      },
       "source": {
         "authors": [
           "Matthieu Sarkis",
@@ -37,7 +61,7 @@
         "revision": "824013c856bb9f894a7d76e06a2e26c978c7a18a",
         "sha256": "61ee1f18fbb280f6a3c6c6b5d7db76d2f591f126922bbd9bb2c0c15afae0f7d1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f26c3898bfcf2174ab9fd9120b65d0783bb3455beaac311cb18b9524f019408e"
     }
   }
