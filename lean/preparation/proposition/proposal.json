@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite simple undirected unweighted graph on $N$ vertices with at least one edge. Let $A$ be its adjacency matrix, $\\mathbf{1}\\in\\mathbb R^N$ the all-ones vector, and $(u_k)_{k=1}^N$ an orthonormal eigenbasis of $A$ with corresponding eigenvalues $(\\varepsilon_k)_{k=1}^N$.",
+      "id": "graph-domain",
+      "lean_fragment": "  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj], G.edgeSet.Nonempty →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G$ be a finite simple undirected unweighted graph on $N$ vertices with at least one edge. Let $A$ be its adjacency matrix, $\\mathbf{1}\\in\\mathbb R^N$ the all-ones vector, and $(u_k)_{k=1}^N$ an orthonormal eigenbasis of $A$ with corresponding eigenvalues $(\\varepsilon_k)_{k=1}^N$.",
+      "id": "adjacency-spectral-data",
+      "lean_fragment": "noncomputable def batteryAdjSpectralProjector {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (θ : ℝ) :\n    Matrix (Fin n) (Fin n) ℝ :=\n  let hA : (G.adjMatrix ℝ).IsHermitian := isHermitian_iff_isSymm.mpr G.isSymm_adjMatrix\n  ∑ i with hA.eigenvalues i = θ, vecMulVec ⇑(hA.eigenvectorBasis i) ⇑(hA.eigenvectorBasis i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\lambda_{\\min}=\\min_{1\\le k\\le N}\\varepsilon_k$. The minimal-energy uniform overlap of $G$ is",
+      "id": "least-mode-energy",
+      "lean_fragment": "noncomputable def batteryLeastAdjEigenvalue {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] : ℝ :=\n  let hA : (G.adjMatrix ℝ).IsHermitian := isHermitian_iff_isSymm.mpr G.isSymm_adjMatrix\n  ⨅ i : Fin n, hA.eigenvalues i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\lambda_{\\min}=\\min_{1\\le k\\le N}\\varepsilon_k$. The minimal-energy uniform overlap of $G$ is\n$$\nw_{\\min}(G)=\\sum_{k:\\,\\varepsilon_k=\\lambda_{\\min}}(\\mathbf{1}^{\\mathsf T}u_k)^2\n=\\mathbf{1}^{\\mathsf T}P_{\\min}\\mathbf{1},\n$$\nwhere $P_{\\min}$ is the orthogonal projector onto the entire $\\lambda_{\\min}$-eigenspace. Let $S_N=K_{1,N-1}$ be the star on $N$ vertices.",
+      "id": "full-eigenspace-overlap",
+      "lean_fragment": "noncomputable def batteryAdjSpectralProjector {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (θ : ℝ) :\n    Matrix (Fin n) (Fin n) ℝ :=\n  let hA : (G.adjMatrix ℝ).IsHermitian := isHermitian_iff_isSymm.mpr G.isSymm_adjMatrix\n  ∑ i with hA.eigenvalues i = θ, vecMulVec ⇑(hA.eigenvectorBasis i) ⇑(hA.eigenvectorBasis i)\n\nnoncomputable def batteryMinimalEnergyUniformOverlap {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] : ℝ :=\n  ∑ i, ∑ j, batteryAdjSpectralProjector G (batteryLeastAdjEigenvalue G) i j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $P_{\\min}$ is the orthogonal projector onto the entire $\\lambda_{\\min}$-eigenspace. Let $S_N=K_{1,N-1}$ be the star on $N$ vertices.\n\nDoes every such $G$ satisfy\n$$\nw_{\\min}(G)\\le w_{\\min}(S_N)=\\frac{N}{2}-\\sqrt{N-1}\\,?\n$$",
+      "id": "universal-star-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj], G.edgeSet.Nonempty →\n    batteryMinimalEnergyUniformOverlap G ≤ (n : ℝ) / 2 - Real.sqrt ((n : ℝ) - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-824013c856bb9f894a7d76e06a2e26c978c7a18a",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the invariant total overlap as the sum of the entries of the orthogonal projector onto the least adjacency eigenspace and states the original universal upper bound with the paper’s explicit star value.",
+      "credit": "Matthieu Sarkis, Oskar A. Prośniak, Samuel Nigro and Alexandre Tkatchenko pose Conjecture 1 in arXiv:2603.10853v1, §III.C, equation (24). They evaluate the star in Observation 2 and settle the complete bipartite case. The full disproof is recorded separately as TrureTuring’s fixed QuantumBatteryUniformOverlapRefutation.result.",
+      "motivation": "The charging model assigns squared overlaps with the uniform vector to adjacency modes. The lowest-energy eigenspace carries the largest mode weight whenever it is active, which motivates comparing its total overlap across graphs of a fixed order.",
+      "statement": "Let $\\lambda_{\\min}=\\min_{1\\le k\\le N}\\varepsilon_k$. The minimal-energy uniform overlap of $G$ is\n$$\nw_{\\min}(G)=\\sum_{k:\\,\\varepsilon_k=\\lambda_{\\min}}(\\mathbf{1}^{\\mathsf T}u_k)^2\n=\\mathbf{1}^{\\mathsf T}P_{\\min}\\mathbf{1},\n$$\nwhere $P_{\\min}$ is the orthogonal projector onto the entire $\\lambda_{\\min}$-eigenspace. Let $S_N=K_{1,N-1}$ be the star on $N$ vertices.\n\nDoes every such $G$ satisfy\n$$\nw_{\\min}(G)\\le w_{\\min}(S_N)=\\frac{N}{2}-\\sqrt{N-1}\\,?\n$$",
+      "title": "Sarkis–Prośniak–Nigro–Tkatchenko conjecture on star optimality for minimal-energy uniform overlap"
+    },
+    "zh": {
+      "contribution": "Lean 用最小邻接特征空间的正交投影矩阵各项之和表示总重叠，并将论文算出的星图取值代入，保留原猜想的全称上界及不等号方向。",
+      "credit": "Matthieu Sarkis、Oskar A. Prośniak、Samuel Nigro 和 Alexandre Tkatchenko 在 arXiv:2603.10853v1 第 III.C 节式 (24) 提出猜想 1，并给出星图取值和完全二部图情形。完整否证引用 TrureTuring 固定声明 QuantumBatteryUniformOverlapRefutation.result。",
+      "motivation": "论文用全一向量与邻接特征向量的内积平方衡量各模式的均匀重叠。最低能量模式在参与充电时获得最大的模式权重，因此作者比较同阶图最低能量特征空间上的总重叠。",
+      "statement": "记 $\\lambda_{\\min}=\\min_{1\\le k\\le N}\\varepsilon_k$。定义 $G$ 的最小能量均匀重叠为\n$$\nw_{\\min}(G)=\\sum_{k:\\,\\varepsilon_k=\\lambda_{\\min}}(\\mathbf{1}^{\\mathsf T}u_k)^2\n=\\mathbf{1}^{\\mathsf T}P_{\\min}\\mathbf{1},\n$$\n其中 $P_{\\min}$ 是到整个 $\\lambda_{\\min}$ 特征空间的正交投影。设 $S_N=K_{1,N-1}$ 为 $N$ 个顶点的星图。\n\n每个满足条件的 $G$ 是否都有\n$$\nw_{\\min}(G)\\le w_{\\min}(S_N)=\\frac{N}{2}-\\sqrt{N-1}\\,?\n$$",
+      "title": "Sarkis–Prośniak–Nigro–Tkatchenko 最小能量均匀重叠的星图最优性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-054459-82C9-star-optimality-minimal-energy-uniform-overlap",
+  "review_scope": {
+    "boundary_cases": "The edge premise excludes orders zero and one and allows disconnected graphs with isolated vertices at higher orders. All repeated minimal eigenvalues are included. At order two the star value is zero.",
+    "correspondence": {
+      "conclusion": "The total overlap at the least adjacency eigenvalue is at most the same-order star value, evaluated in Observation 2 as n/2 minus the real square root of n-1.",
+      "correspondence": "Labelling identifies a finite vertex set with Fin n. The positive affine mode-energy map preserves the spectral minimum and its multiplicity. Pairing the projector with the all-ones vector on both sides gives its double entry sum.",
+      "definitions": "The real symmetric adjacency matrix gives an orthonormal eigenbasis. The least mode energy selects the least adjacency eigenspace, and the double entry sum of its projector equals the sum of the squared uniform overlaps over every tied mode.",
+      "hypotheses": "Quantify every finite simple undirected unweighted graph with at least one edge, on n labelled vertices in Lean. Decidable adjacency is the finite representation instance.",
+      "reviewer": "site-review-xiqKJOlkcJyVeRFF2lTBmcteGLHOmRQmWRcDN9kt608",
+      "scope": "The frozen proposition registers the full overlap conjecture as posed. Claim 1 concerns the early-time coefficient and maximal average charging power and has its own quantities and protocol parameters.",
+      "source_statement": "The proposition is Conjecture 1 in §III.C, equation (24), of arXiv:2603.10853v1, using the graph conventions in §II.A and the definition of w_min immediately before Observation 2."
+    },
+    "dependencies": "The target imports Mathlib for simple graphs, real Hermitian eigendata, finite sums and real square root. The mathematical correspondence uses the paper’s mode energies, the projector identity and the star calculation in Observation 2.",
+    "domains": "The vertex count is a natural number and the graph is on Fin n. The adjacency matrix, eigenvalues, eigenvectors, projector entries and overlap are real. The star bound uses real division, subtraction and square root.",
+    "nonvacuity": "The one-edge graph on two vertices is admissible, and a star exists at every order at least two. Each admissible graph has a nonempty set of minimum-energy basis indices.",
+    "preparer": "site-publication-824013c856bb9f894a7d76e06a2e26c978c7a18a",
+    "reviewer": "site-review-xiqKJOlkcJyVeRFF2lTBmcteGLHOmRQmWRcDN9kt608",
+    "source_sha256": "61ee1f18fbb280f6a3c6c6b5d7db76d2f591f126922bbd9bb2c0c15afae0f7d1",
+    "target_digest": "f26c3898bfcf2174ab9fd9120b65d0783bb3455beaac311cb18b9524f019408e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Matthieu Sarkis",
+      "Oskar A. Prośniak",
+      "Samuel Nigro",
+      "Alexandre Tkatchenko"
+    ],
+    "locator": "arXiv:2603.10853v1, §III.C, Conjecture 1 (Star optimality for the uniform overlap), equation (24), p. 5.",
+    "path": "README.md",
+    "prior_credit": "The original authors evaluate the star in Observation 2, equation (23), and prove optimality within the complete bipartite family in Proposition 2 and Corollary 2, p. 6.",
+    "revision": "824013c856bb9f894a7d76e06a2e26c978c7a18a",
+    "sha256": "61ee1f18fbb280f6a3c6c6b5d7db76d2f591f126922bbd9bb2c0c15afae0f7d1"
+  },
+  "source_digest": "61ee1f18fbb280f6a3c6c6b5d7db76d2f591f126922bbd9bb2c0c15afae0f7d1",
+  "sources": {
+    "README.md": {
+      "sha256": "61ee1f18fbb280f6a3c6c6b5d7db76d2f591f126922bbd9bb2c0c15afae0f7d1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix Finset\n\nnoncomputable def batteryLeastAdjEigenvalue {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] : ℝ :=\n  let hA : (G.adjMatrix ℝ).IsHermitian := isHermitian_iff_isSymm.mpr G.isSymm_adjMatrix\n  ⨅ i : Fin n, hA.eigenvalues i\n\nnoncomputable def batteryAdjSpectralProjector {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (θ : ℝ) :\n    Matrix (Fin n) (Fin n) ℝ :=\n  let hA : (G.adjMatrix ℝ).IsHermitian := isHermitian_iff_isSymm.mpr G.isSymm_adjMatrix\n  ∑ i with hA.eigenvalues i = θ, vecMulVec ⇑(hA.eigenvectorBasis i) ⇑(hA.eigenvectorBasis i)\n\nnoncomputable def batteryMinimalEnergyUniformOverlap {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] : ℝ :=\n  ∑ i, ∑ j, batteryAdjSpectralProjector G (batteryLeastAdjEigenvalue G) i j\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj], G.edgeSet.Nonempty →\n    batteryMinimalEnergyUniformOverlap G ≤ (n : ℝ) / 2 - Real.sqrt ((n : ℝ) - 1)\n",
+    "state": "preparing",
+    "target_digest": "f26c3898bfcf2174ab9fd9120b65d0783bb3455beaac311cb18b9524f019408e"
+  },
+  "target_id": "proposition"
+}
